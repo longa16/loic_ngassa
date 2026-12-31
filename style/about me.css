@@ -133,16 +133,77 @@
        }
 
        /* === Footer === */
-       footer {
-           text-align: center;
-           padding: 2rem;
-           border-top: 1px solid var(--glass);
-           margin-top: auto;
+       .site-footer {
+           width: 100%;
+           margin-top: 0;
+           padding: 1.5rem clamp(1.25rem, 4vw, 4rem);
+           background: var(--page-bg);
+           border-top: 1px solid rgba(29, 29, 31, 0.08);
+           color: var(--space-gray);
+           font-family: Roboto, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+           text-align: left;
        }
 
-       footer p {
-           font-size: 0.8rem;
-           opacity: 0.6;
+       .footer-inner {
+           width: 100%;
+           max-width: 1600px;
+           margin: 0 auto;
+           display: flex;
+           align-items: center;
+           justify-content: space-between;
+           gap: 2rem;
+       }
+
+       .footer-copyright {
+           margin: 0;
+           font-size: 0.95rem;
+           font-weight: 400;
+           line-height: 1.5;
+           opacity: 1;
+       }
+
+       .footer-links {
+           display: flex;
+           align-items: center;
+           justify-content: flex-end;
+           flex-wrap: wrap;
+           gap: 1rem clamp(1.25rem, 3vw, 3rem);
+       }
+
+       .footer-link {
+           display: inline-block;
+           padding: 0.35rem 0;
+           color: inherit;
+           font-size: 0.95rem;
+           line-height: 1.5;
+           text-decoration: none;
+           transition: color 0.2s ease;
+       }
+
+       .footer-link:hover {
+           color: #e86f3c;
+           text-decoration: underline;
+           text-decoration-style: dotted;
+           text-underline-offset: 4px;
+       }
+
+       .footer-link:focus-visible {
+           outline: 2px solid #e86f3c;
+           outline-offset: 4px;
+       }
+
+       @media (max-width: 700px) {
+           .footer-inner {
+               flex-direction: column;
+               align-items: flex-start;
+               gap: 1rem;
+           }
+
+           .footer-links {
+               width: 100%;
+               justify-content: flex-start;
+               gap: 1rem 1.5rem;
+           }
        }
 
        /* === Responsive === */

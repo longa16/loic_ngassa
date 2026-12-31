@@ -9,7 +9,6 @@ navLinks.className = 'nav-links';
 const links = [
     { text: 'Profil', href: '#home' },
     { text: 'Projets', href: '#work' },
-    { text: 'Autres', href: '#other' },
     { text: 'Contact', href: '#contact' }
 ];
 

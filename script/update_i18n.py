@@ -65,7 +65,7 @@ content = re.sub(r'<p>Passion et compétition.</p>', r'<p data-i18n="basket.desc
 content = re.sub(r'<span class="date">2013-Présent</span>', r'<span class="date" data-i18n="basket.date">2013-Présent</span>', content)
 
 # Footer
-content = re.sub(r'<p>© 2025 — Conçu avec intention</p>', r'<p data-i18n="footer">© 2025 — Conçu avec intention</p>', content)
+content = re.sub(r'<p>© 2025 Conçu avec intention</p>', r'<p data-i18n="footer">© 2025 Conçu avec intention</p>', content)
 
 with open(r'Y:\loic_ngassa\index.html', 'w', encoding='utf-8') as f:
     f.write(content)

@@ -27,22 +27,25 @@
     <meta name="twitter:card" content="summary">
     <meta name="twitter:title" content="Loic Ngassa | ML Engineer & Data Scientist">
     <meta name="twitter:description"
-        content="Portfolio IA & Data Science — projets en Deep Learning, NLP, Computer Vision.">
+        content="Portfolio IA & Data Science : projets en Deep Learning, NLP, Computer Vision.">
     <meta name="twitter:image" content="assets/favicon.png">
 
     <link rel="stylesheet" href="style/style.css">
     <link rel="stylesheet" href="style/about me.css">
+    <link rel="stylesheet" href="style/footer-constellation.css">
     <link rel="stylesheet" href="style/work.css">
-    <link rel="stylesheet" href="style/other.css">
-    <link rel="stylesheet" href="style/contact.css">
+    <link rel="stylesheet" href="style/work-tabs.css">
+    <link rel="stylesheet" href="style/projects-carousel.css">
 
-    <link href="https://fonts.googleapis.com/css2?family=Roboto&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
     <link rel="icon" href="assets/favicon.png" type="image/png">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
     <script src="script/translation.js"></script>
     <script src="script/script.js" defer></script>
-    <script src="script/other.js" defer></script>
+    <script src="script/work.js" defer></script>
+    <script src="script/projects-carousel.js" defer></script>
+    <script src="script/footer-constellation.js" defer></script>
 
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-MJGW5BKD2S"></script>
     <script>
@@ -75,40 +78,56 @@
     <section id="home" class="hero-intro">
         <div class="hero-intro-inner">
 
-            <!-- Colonne gauche : Photo -->
+            <!-- Colonne gauche : Photo détourée -->
             <div class="hero-identity">
-                <img src="assets/yann.jpg" alt="Loic Y. Ngassa" class="profile-img">
-                <p class="hero-location" data-i18n="hero.location"><i class="fas fa-map-marker-alt"></i> France</p>
+                <img src="assets/yann.png" alt="Portrait de Loic Y. Ngassa" class="profile-img" width="840" height="1068">
             </div>
 
-            <!-- Colonne droite : Texte -->
+            <!-- Colonne droite : Texte aligné à gauche -->
             <div class="hero-content">
-                <h1 class="hero-name">Loic Y. <span class="name-accent">Ngassa</span></h1>
-                <p class="hero-title" data-i18n="hero.title">Ingénieur ML &amp; IA </p>
+                <div class="hero-heading">
+                    <h1 class="hero-name">Loic Y. <span class="name-accent">Ngassa</span></h1>
+                    <p class="hero-title" data-i18n="hero.title">Ingénieur ML &amp; IA </p>
+                </div>
 
                 <p class="hero-bio" data-i18n="hero.bio">
-                    Ing&#233;nieur en informatique, je me sp&#233;cialise
-                    en
-                    <strong>Machine Learning</strong> et <strong>Deep Learning</strong>.
-                    Je construis, deploie et monitore des modèles de machine learning et
-                    des solutions IA concr&#232;tes des
-                    pipelines RAG aux agents autonomes,
-                    en passant par la computer vision et l&apos;optimisation de l'inference des solutions.
+                    Ingénieur en informatique spécialisé en deep learning et en systèmes intelligents, je conçois, entraîne et déploie des modèles robustes en m’appuyant sur une compréhension approfondie des architectures neuronales.
+                    Mon terrain de jeu s’étend de l’<strong>optimisation de l’inférence</strong> sous contraintes matérielles à la <strong>robotique</strong>, en passant par la <strong>computer vision</strong> et les <strong>systèmes d’IA autonomes</strong>.
                 </p>
 
-                <div class="hero-btns">
-                    <a href="assets/Loic_NGASSA__Resume.pdf" download="CV_Loic_Ngassa" class="btn btn-primary"
-                        id="btn-cv" data-i18n="hero.btn.cv">
-                        T&#233;l&#233;charger mon CV
+                <div class="hero-actions">
+                    <a href="https://www.linkedin.com/in/loïc-ngassa/" target="_blank" rel="noopener noreferrer" class="hero-icon-link">
+                        <i class="fa-brands fa-linkedin-in" aria-hidden="true"></i>
+                        <span class="sr-only">LinkedIn</span>
+                        <span class="hero-icon-tooltip" aria-hidden="true">LinkedIn</span>
                     </a>
-                    <a href="#contact" class="btn btn-secondary" id="btn-contact" data-i18n="hero.btn.contact">
-                        Contactez-moi
+                    <a href="https://github.com/longa16" target="_blank" rel="noopener noreferrer" class="hero-icon-link">
+                        <i class="fa-brands fa-github" aria-hidden="true"></i>
+                        <span class="sr-only">GitHub</span>
+                        <span class="hero-icon-tooltip" aria-hidden="true">GitHub</span>
+                    </a>
+                    <a href="https://x.com/WangJim14" target="_blank" rel="noopener noreferrer" class="hero-icon-link">
+                        <svg class="hero-icon-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                            <path fill="currentColor" d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/>
+                        </svg>
+                        <span class="sr-only">X</span>
+                        <span class="hero-icon-tooltip" aria-hidden="true">X</span>
+                    </a>
+                    <a href="mailto:yannngassa35@gmail.com" class="hero-icon-link">
+                        <i class="fa-solid fa-envelope" aria-hidden="true"></i>
+                        <span class="sr-only">Email</span>
+                        <span class="hero-icon-tooltip" aria-hidden="true">Email</span>
+                    </a>
+                    <a href="assets/Loic_NGASSA__Resume.pdf" download="CV_Loic_Ngassa" class="hero-icon-link hero-icon-cv" id="btn-cv">
+                        <i class="fa-solid fa-file-arrow-down" aria-hidden="true"></i>
+                        <span class="sr-only" data-i18n="hero.btn.cv">Télécharger mon CV</span>
+                        <span class="hero-icon-tooltip" aria-hidden="true">CV</span>
                     </a>
                 </div>
 
                 <blockquote class="hero-quote" data-i18n="hero.quote">
                     <i>&ldquo;L&apos;IA est une extension de l&apos;intelligence humaine, pas une menace.&rdquo;</i>
-                    <cite>&#8212; Yann LeCun</cite>
+                    <cite>Yann LeCun</cite>
                 </blockquote>
             </div>
 
@@ -117,438 +136,290 @@
     <section id="work">
         <div class="work-container">
 
-            <!-- Bandeau Tech Stack -->
-            <div class="tech-stack-bar">
-                <h2 class="section-heading" data-i18n="tech.title">Stack Technique</h2>
-                <div class="tech-pills">
-                    <span class="tech-pill">Python</span>
-                    <span class="tech-pill">PyTorch</span>
-                    <span class="tech-pill">TensorFlow</span>
-                    <span class="tech-pill">Scikit-learn</span>
-                    <span class="tech-pill">LangChain</span>
-                    <span class="tech-pill">FastAPI</span>
-                    <span class="tech-pill">HuggingFace</span>
-                    <span class="tech-pill">Docker</span>
-                    <span class="tech-pill">Kubernetes</span>
-                    <span class="tech-pill">SQL</span>
-                </div>
+            <!-- Navigation des réalisations -->
+            <div class="work-tabs" role="tablist" aria-label="Sections" aria-orientation="horizontal">
+                <button type="button" class="work-tab active" id="tab-projects" role="tab" aria-selected="true"
+                    aria-controls="panel-projects" data-work-tab="projects" tabindex="0">
+                    <i class="fa-solid fa-folder" aria-hidden="true"></i>
+                    <span data-i18n="work.tabs.projects">Projets</span>
+                </button>
+                <button type="button" class="work-tab" id="tab-open-source" role="tab" aria-selected="false"
+                    aria-controls="panel-open-source" data-work-tab="open-source" tabindex="-1">
+                    <i class="fa-solid fa-code-branch" aria-hidden="true"></i>
+                    <span data-i18n="work.tabs.openSource">Open source</span>
+                </button>
+                <button type="button" class="work-tab" id="tab-hackathons" role="tab" aria-selected="false"
+                    aria-controls="panel-hackathons" data-work-tab="hackathons" tabindex="-1">
+                    <i class="fa-solid fa-trophy" aria-hidden="true"></i>
+                    <span data-i18n="work.tabs.hackathons">Hackatons</span>
+                </button>
+                <button type="button" class="work-tab" id="tab-certifications" role="tab" aria-selected="false"
+                    aria-controls="panel-certifications" data-work-tab="certifications" tabindex="-1">
+                    <i class="fa-solid fa-certificate" aria-hidden="true"></i>
+                    <span data-i18n="work.tabs.certifications">Certifications</span>
+                </button>
             </div>
 
             <!-- Projets Phares -->
-            <div class="bento-section">
-                <div class="category-header">
-                    <h2 data-i18n="projects.title">Projets </h2>
-                    <span class="category-count">06</span>
+            <div class="bento-section work-panel active" id="panel-projects" role="tabpanel" aria-labelledby="tab-projects" data-work-panel="projects" tabindex="0">
+                <div class="category-header projects-carousel-header">
+                    <div class="projects-heading-group">
+                        <h2 id="projects-title" data-i18n="projects.title">Projets </h2>
+                    </div>
+                    <div class="projects-carousel-controls" role="group" aria-label="Navigation">
+                        <button type="button" class="projects-carousel-button projects-carousel-prev" disabled>
+                            <i class="fa-solid fa-chevron-left" aria-hidden="true"></i>
+                            <span class="sr-only" data-i18n="projects.previous">Projet précédent</span>
+                        </button>
+                        <button type="button" class="projects-carousel-button projects-carousel-next">
+                            <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+                            <span class="sr-only" data-i18n="projects.next">Projet suivant</span>
+                        </button>
+                    </div>
                 </div>
-                <div class="featured-grid">
+                <div class="projects-carousel" id="projects-carousel" role="region" aria-labelledby="projects-title" tabindex="0">
 
-                    <!-- CIMES -->
-                    <article class="project-card">
-                        <a href="https://github.com/CimesFrance/cimes_yolo" target="_blank" class="card-link">
-                            <span class="project-badge">Computer Vision</span>
-                            <h3 data-i18n="cimes.title">CIMES Analyse Granulom&eacute;trique IA</h3>
-                            <p class="project-description" data-i18n="cimes.desc">Application industrielle
-                                d&apos;analyse
-                                granulom&eacute;trique par vision artificielle (flux RTSP temps r&eacute;el).
-                                Segmentation YOLO-OBB sur GPU, analyse morphologique scikit-image, courbes interactives,
-                                rapports PDF et syst&egrave;me de licence hors-ligne RSA. Utilis&eacute;e en production
-                                pour l&apos;analyse de ballast.</p>
+                    <!-- Atlas -->
+                    <article class="project-card projects-carousel-card">
+                        <a href="https://github.com/longa16/Atlas.git" target="_blank" rel="noopener noreferrer" class="card-link">
+                            <span class="project-cover" aria-hidden="true">
+                                <img src="assets/projects/atlas.webp" alt="" width="800" height="427" decoding="async">
+                            </span>
+                            <span class="project-badge">LLM / Deep Learning</span>
+                            <h3 data-i18n="atlas.title">Atlas : LLM from Scratch</h3>
+                            <p class="project-description" data-i18n="atlas.desc">Implémentation pédagogique d'un modèle de langage decoder-only en PyTorch : tokenization BPE, embeddings, attention multi-têtes causale et blocs Transformer construits from scratch, avec entraînement et génération de texte.</p>
                             <div class="project-tags">
-                                <span class="tag">YOLO-OBB</span>
-                                <span class="tag">OpenCV</span>
-                                <span class="tag">Scikit-Image</span>
-                                <span class="tag">Tkinter</span>
-                                <span class="tag">RSA</span>
-                                <span class="tag">Roboflow</span>
+                                <span class="tag">PyTorch</span>
+                                <span class="tag">Transformer</span>
+                                <span class="tag">BPE</span>
+                                <span class="tag">NumPy</span>
+                                <span class="tag">LLM</span>
                             </div>
                             <div class="icon-link"><i class="fas fa-external-link-alt"></i></div>
                         </a>
                     </article>
 
-                    <!-- Longa RAG Chatbot -->
-                    <article class="project-card project-card--featured">
-                        <a href="https://github.com/longa16/Longa" target="_blank" class="card-link">
-                            <span class="project-badge">RAG</span>
-                            <h3 data-i18n="longa.title">Longa Assistant IA Recruiter</h3>
-                            <p class="project-description" data-i18n="longa.desc">Assistant RAG conversationnel
-                                r&eacute;pondant aux questions
-                                des recruteurs &agrave; partir de mes documents personnels. Architecture hybride
-                                MMR&nbsp;+&nbsp;BM25 avec reranker cross-encoder MMarco. G&eacute;n&eacute;ration via
-                                Gemini&nbsp;Flash et évaluation des perfommances avec RAGAS.</p>
+                    <!-- LoRA to vLLM -->
+                    <article class="project-card projects-carousel-card">
+                        <a href="https://github.com/longa16/lora-to-vllm.git" target="_blank" rel="noopener noreferrer" class="card-link">
+                            <span class="project-cover" aria-hidden="true">
+                                <img src="assets/projects/lora-to-vllm.webp" alt="" width="800" height="427" decoding="async">
+                            </span>
+                            <span class="project-badge">LLM / MLOps</span>
+                            <h3 data-i18n="lora.title">LoRA to vLLM</h3>
+                            <p class="project-description" data-i18n="lora.desc">Pipeline LLM de bout en bout : fine-tuning QLoRA pour le function calling, quantization, serving avec vLLM et benchmarks de précision, de débit et de latence.</p>
                             <div class="project-tags">
-                                <span class="tag">LangChain</span>
-                                <span class="tag">FAISS</span>
-                                <span class="tag">BM25</span>
-                                <span class="tag">Gemini Flash</span>
-                                <span class="tag">Streamlit</span>
-                                <span class="tag">RAGAS</span>
-                            </div>
-                            <div class="icon-link"><i class="fas fa-external-link-alt"></i></div>
-                        </a>
-                    </article>
-
-                    <!-- Time Series Forecasting -->
-                    <article class="project-card">
-                        <a href="https://github.com/longa16/Time-series-Forecasting" target="_blank" class="card-link">
-                            <span class="project-badge">S&eacute;ries Temporelles</span>
-                            <h3 data-i18n="timeseries.title">Sales Forecasting</h3>
-                            <p class="project-description" data-i18n="timeseries.desc">Pr&eacute;vision des ventes sur
-                                90 jours &agrave; partir
-                                d'une s&eacute;rie temporelle quotidienne multi-magasins (dataset Kaggle). Analyse des
-                                tendances et saisonnalit&eacute;s, mod&eacute;lisation Prophet. &Eacute;valuation MAE
-                                &amp; MAPE pour optimiser la planification logistique et les stocks.</p>
-                            <div class="project-tags">
-                                <span class="tag">Prophet</span>
-                                <span class="tag">Pandas</span>
-                                <span class="tag">Matplotlib</span>
-                                <span class="tag">Scikit-learn</span>
+                                <span class="tag">QLoRA</span>
+                                <span class="tag">LoRA</span>
+                                <span class="tag">vLLM</span>
+                                <span class="tag">Function Calling</span>
+                                <span class="tag">Benchmark</span>
                             </div>
                             <div class="icon-link"><i class="fas fa-external-link-alt"></i></div>
                         </a>
                     </article>
 
                     <!-- E-Agent -->
-                    <article class="project-card">
-                        <a href="https://github.com/longa16/E-Agent" target="_blank" class="card-link">
+                    <article class="project-card projects-carousel-card">
+                        <a href="https://github.com/longa16/E-Agent.git" target="_blank" rel="noopener noreferrer" class="card-link">
+                            <span class="project-cover" aria-hidden="true">
+                                <img src="assets/projects/e-agent.webp" alt="" width="800" height="427" decoding="async">
+                            </span>
                             <span class="project-badge">Agentic AI</span>
-                            <h3 data-i18n="eagent.title">E-Agent mon assistant Email IA</h3>
-                            <p class="project-description" data-i18n="eagent.desc">Agent autonome connect&eacute;
-                                &agrave; Gmail via OAuth2 :
-                                r&eacute;sum&eacute;s et classification avec Qwen&nbsp;3.8&nbsp;27B, dict&eacute;e
-                                vocale Whisper, lecture TTS Orpheus. Contr&ocirc;lable en
-                                langage naturel via Discord. D&eacute;ploy&eacute; sur Railway.</p>
+                            <h3 data-i18n="eagent.title">E-Agent : Assistant Email IA</h3>
+                            <p class="project-description" data-i18n="eagent.desc">Agent IA connecté à Gmail via Google OAuth : lecture, tri et résumés de la boîte, réponses rédigées avec validation humaine, interface web et bot Discord. Qwen 3.8 27B, Whisper et Orpheus via Groq.</p>
                             <div class="project-tags">
                                 <span class="tag">FastAPI</span>
                                 <span class="tag">Groq</span>
-                                <span class="tag">Qwen 27B</span>
-                                <span class="tag">Whisper</span>
+                                <span class="tag">Qwen 3.8 27B</span>
                                 <span class="tag">Gmail API</span>
                                 <span class="tag">Discord Bot</span>
+                                <span class="tag">Whisper</span>
                             </div>
                             <div class="icon-link"><i class="fas fa-external-link-alt"></i></div>
                         </a>
                     </article>
 
-                    <!-- NLP Insight -->
-                    <article class="project-card">
-                        <a href="https://github.com/longa16/NLP_Insight" target="_blank" class="card-link">
-                            <span class="project-badge">NLP</span>
-                            <h3 data-i18n="nlp.title">NLP Insight et Topic Mining</h3>
-                            <p class="project-description" data-i18n="nlp.desc">Extraction automatique d&apos;insights
-                                depuis des milliers
-                                d&apos;avis clients e-commerce. Topic Modeling NMF + TF-IDF pour identifier les points
-                                de friction (ex. guide des tailles) sans lecture manuelle. R&eacute;sultat :
-                                recommandation strat&eacute;gique actionnables pour r&eacute;duire le taux de retours.
-                            </p>
+                    <!-- Time Series Forecasting -->
+                    <article class="project-card projects-carousel-card">
+                        <a href="https://github.com/longa16/Time-series-Forecasting.git" target="_blank" rel="noopener noreferrer" class="card-link">
+                            <span class="project-cover" aria-hidden="true">
+                                <img src="assets/projects/time-series.webp" alt="" width="800" height="427" decoding="async">
+                            </span>
+                            <span class="project-badge">Séries Temporelles</span>
+                            <h3 data-i18n="timeseries.title">Sales Forecasting</h3>
+                            <p class="project-description" data-i18n="timeseries.desc">Prévision des ventes sur 90 jours à partir d'une série temporelle quotidienne multi-magasins (dataset Kaggle). Analyse des tendances et saisonnalités, modélisation Prophet. Évaluation MAE &amp; MAPE pour optimiser la planification logistique et les stocks.</p>
                             <div class="project-tags">
-                                <span class="tag">Scikit-learn</span>
-                                <span class="tag">NMF</span>
-                                <span class="tag">TF-IDF</span>
-                                <span class="tag">Lemmatization</span>
+                                <span class="tag">Python</span>
                                 <span class="tag">Pandas</span>
+                                <span class="tag">Prophet</span>
+                                <span class="tag">MAE / MAPE</span>
                                 <span class="tag">Seaborn</span>
                             </div>
                             <div class="icon-link"><i class="fas fa-external-link-alt"></i></div>
                         </a>
                     </article>
 
-                    <!-- Segmentation RFM -->
-                    <article class="project-card">
-                        <a href="https://github.com/longa16/RFM-Online-Retail" target="_blank" class="card-link">
-                            <span class="project-badge">Data Analytics</span>
-                            <h3 data-i18n="rfm.title">Segmentation RFM</h3>
-                            <p class="project-description" data-i18n="rfm.desc">Clustering client e-commerce (K-Means)
-                                sur le dataset Online
-                                Retail. Segmentation RFM (Recency, Frequency, Monetary) pour identifier les profils VIP,
-                                dormants et à risque, et orienter les actions marketing.</p>
+                    <!-- SAM Contractors -->
+                    <article class="project-card projects-carousel-card">
+                        <a href="https://github.com/longa16/SAM_Contractors.git" target="_blank" rel="noopener noreferrer" class="card-link">
+                            <span class="project-cover" aria-hidden="true">
+                                <img src="assets/projects/sam-contractors.webp" alt="" width="800" height="427" decoding="async">
+                            </span>
+                            <span class="project-badge">GovTech / AI</span>
+                            <h3 data-i18n="sam.title">GovContractAI</h3>
+                            <p class="project-description" data-i18n="sam.desc">Plateforme d'accompagnement aux marchés publics américains : ingestion SAM.gov, espaces entreprises sécurisés, catalogue filtrable, scoring des opportunités et décisions Bid/No-Bid avec analyse Groq et audit.</p>
                             <div class="project-tags">
-                                <span class="tag">K-Means</span>
-                                <span class="tag">RFM</span>
-                                <span class="tag">Pandas</span>
-                                <span class="tag">Seaborn</span>
+                                <span class="tag">SAM.gov</span>
+                                <span class="tag">Groq</span>
+                                <span class="tag">FastAPI</span>
+                                <span class="tag">SQLite</span>
+                                <span class="tag">JWT</span>
+                                <span class="tag">Alembic</span>
                             </div>
                             <div class="icon-link"><i class="fas fa-external-link-alt"></i></div>
                         </a>
                     </article>
 
+                </div>
+
+                <!-- Writings -->
+                <div class="writings-section" role="region" aria-labelledby="writings-title">
+                    <h2 class="writings-heading" id="writings-title" data-i18n="writings.title">writings</h2>
+                    <div class="writing-list">
+                        <div class="writing-item writing-item-empty">
+                            <span class="writing-thumbnail" aria-hidden="true"><i class="fa-regular fa-file-lines"></i></span>
+                            <p class="writing-item-title"><span class="writing-item-text" data-i18n="writings.empty">Les writings seront bientôt disponibles.</span></p>
+                            <span class="writing-date" data-i18n="writings.comingSoon">Bientôt disponible</span>
+                        </div>
+                    </div>
                 </div>
             </div>
 
-            <!-- Autres Réalisation -->
-            <div class="bento-section">
-                <div class="category-header">
-                    <h2 data-i18n="others.title">Autres R&eacute;alisations</h2>
+            <!-- Open source -->
+            <div class="bento-section work-panel" id="panel-open-source" role="tabpanel" aria-labelledby="tab-open-source" data-work-panel="open-source" tabindex="0" hidden>
+                <div class="writings-section writing-panel">
+                    <h2 class="writings-heading" data-i18n="work.tabs.openSource">Open source</h2>
+                    <div class="writing-list">
+
+                        <div class="writing-item">
+                            <span class="writing-thumbnail writing-thumbnail-pytorch writing-thumbnail-image" aria-hidden="true">
+                                <img src="assets/pytorch-logo.svg" alt="" width="24" height="24">
+                            </span>
+                            <p class="writing-item-title"><span class="writing-item-text" data-i18n="openSource.pytorch">Contribution à PyTorch</span></p>
+                            <span class="writing-date" data-i18n="openSource.contribution">Contribution</span>
+                        </div>
+
+                        <div class="writing-item">
+                            <span class="writing-thumbnail writing-thumbnail-vllm writing-thumbnail-image" aria-hidden="true">
+                                <img src="assets/vllm-logo.svg" alt="" width="24" height="24">
+                            </span>
+                            <p class="writing-item-title"><span class="writing-item-text" data-i18n="openSource.vllm">Contribution à vLLM</span></p>
+                            <span class="writing-date" data-i18n="openSource.contribution">Contribution</span>
+                        </div>
+
+                    </div>
                 </div>
-                <div class="compact-grid">
+            </div>
 
-                    <a href="https://github.com/longa16/GPU_Puzzle" target="_blank" class="compact-card">
-                        <div class="compact-info">
-                            <h4>GPU Puzzle</h4>
-                            <p data-i18n="gpu.desc">Programmation parall&egrave;le CUDA &amp; optimisation GPU en Python
+            <!-- Hackatons -->
+            <div class="bento-section work-panel" id="panel-hackathons" role="tabpanel" aria-labelledby="tab-hackathons" data-work-panel="hackathons" tabindex="0" hidden>
+                <div class="writings-section writing-panel">
+                    <h2 class="writings-heading" data-i18n="work.tabs.hackathons">Hackatons</h2>
+                    <div class="writing-list">
+
+                        <a class="writing-item writing-item-link" href="https://github.com/longa16/InferPilot" target="_blank" rel="noopener noreferrer">
+                            <span class="writing-thumbnail writing-thumbnail-image writing-thumbnail-organization" aria-hidden="true">
+                                <img src="assets/accel-logo.svg" alt="" width="48" height="48">
+                            </span>
+                            <p class="writing-item-title"><span class="writing-item-text">Accel AI Inovate</span></p>
+                            <span class="writing-date">InferPilot <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></span>
+                        </a>
+
+                        <a class="writing-item writing-item-link" href="https://github.com/longa16/Afya.git" target="_blank" rel="noopener noreferrer">
+                            <span class="writing-thumbnail writing-thumbnail-image writing-thumbnail-organization" aria-hidden="true">
+                                <img src="assets/mistral-ai-logo.svg" alt="" width="24" height="24">
+                            </span>
+                            <p class="writing-item-title"><span class="writing-item-text">Mistral Hackaton</span></p>
+                            <span class="writing-date">Afya <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></span>
+                        </a>
+
+                        <div class="writing-item writing-item-detailed">
+                            <span class="writing-thumbnail writing-thumbnail-image writing-thumbnail-organization" aria-hidden="true">
+                                <img src="assets/white-circle-logo.png" alt="" width="192" height="192">
+                            </span>
+                            <p class="writing-item-title">
+                                <span class="writing-item-text">White Circle Post Training Hackaton</span>
+                                <span class="writing-item-subtitle" data-i18n="hackathons.distill.desc">Distillation de Kimi sur Nemotron</span>
                             </p>
+                            <span class="writing-date">Distill Nemotron</span>
                         </div>
-                        <div class="compact-tags">
-                            <span class="tag">CUDA</span>
-                            <span class="tag">Python</span>
-                            <span class="tag">GPU</span>
-                        </div>
-                    </a>
 
-                    <a href="https://github.com/longa16/Upflit" target="_blank" class="compact-card">
-                        <div class="compact-info">
-                            <h4 data-i18n="uplift.title"> Uplift Modeling</h4>
-                            <p data-i18n="uplift.desc">Mod&eacute;lisation causale T-Learner sur 64k clients (dataset
-                                Hillstrom)</p>
-                        </div>
-                        <div class="compact-tags">
-                            <span class="tag">T-Learner</span>
-                            <span class="tag">A/B Testing</span>
-                        </div>
-                    </a>
-
-                    <a href="https://github.com/longa16/Prestashop_K3S" target="_blank" class="compact-card">
-                        <div class="compact-info">
-                            <h4>Prestashop K3S</h4>
-                            <p data-i18n="prestashop.desc">D&eacute;ploiement d&apos;une boutique e-commerce sur cluster
-                                Kubernetes l&eacute;ger (K3S)</p>
-                        </div>
-                        <div class="compact-tags">
-                            <span class="tag">K3S</span>
-                            <span class="tag">Docker</span>
-                            <span class="tag">Helm</span>
-                        </div>
-                    </a>
-
-                    <a href="https://github.com/longa16/Immoscan-v1" target="_blank" class="compact-card">
-                        <div class="compact-info">
-                            <h4>ImmoScan v1</h4>
-                            <p data-i18n="immo.desc">Application Android d&apos;&eacute;tats des lieux avec architecture
-                                MVVM</p>
-                        </div>
-                        <div class="compact-tags">
-                            <span class="tag">Kotlin</span>
-                            <span class="tag">Android</span>
-                            <span class="tag">Firebase</span>
-                        </div>
-                    </a>
-
-                    <a href="https://github.com/longa16/Blockchain_BTC" target="_blank" class="compact-card">
-                        <div class="compact-info">
-                            <h4>Blockchain BTC</h4>
-                            <p data-i18n="btc.desc">Simulateur de blockchain Bitcoin avec algorithme Proof of Work</p>
-                        </div>
-                        <div class="compact-tags">
-                            <span class="tag">PHP</span>
-                            <span class="tag">SHA-256</span>
-                            <span class="tag">PoW</span>
-                        </div>
-                    </a>
-
-                    <a href="https://github.com/longa16/Crawlia" target="_blank" class="compact-card">
-                        <div class="compact-info">
-                            <h4>Crawlia</h4>
-                            <p data-i18n="crawlia.desc">Crawler SEO automatique analyse &amp; rapport de pages web</p>
-                        </div>
-                        <div class="compact-tags">
-                            <span class="tag">Node.js</span>
-                            <span class="tag">Express</span>
-                            <span class="tag">SEO</span>
-                        </div>
-                    </a>
-
-                    <a href="https://github.com/longa16/Escape_Game" target="_blank" class="compact-card">
-                        <div class="compact-info">
-                            <h4>Escape Game 3D</h4>
-                            <p data-i18n="escape.desc">Jeu d&apos;&eacute;vasion 3D en Unity avec m&eacute;caniques de
-                                puzzles</p>
-                        </div>
-                        <div class="compact-tags">
-                            <span class="tag">Unity</span>
-                            <span class="tag">C#</span>
-                            <span class="tag">3D</span>
-                        </div>
-                    </a>
-
+                    </div>
                 </div>
             </div>
 
             <!-- Certifications -->
-            <div class="bento-section">
-                <div class="category-header">
-                    <h2 data-i18n="certs.title">Certifications</h2>
-                </div>
-                <div class="cert-grid">
+            <div class="bento-section work-panel" id="panel-certifications" role="tabpanel" aria-labelledby="tab-certifications" data-work-panel="certifications" tabindex="0" hidden>
+                <div class="writings-section writing-panel">
+                    <h2 class="writings-heading" data-i18n="work.tabs.certifications">Certifications</h2>
+                    <div class="writing-list">
 
-                    <div class="cert-card">
-                        <div class="cert-icon-wrap">
-                            <i class="fas fa-shield-alt"></i>
+                        <div class="writing-item">
+                            <span class="writing-thumbnail writing-thumbnail-image writing-thumbnail-organization" aria-hidden="true">
+                                <img src="assets/anssi-logo.png" alt="" width="225" height="225">
+                            </span>
+                            <p class="writing-item-title">
+                                <span class="writing-item-text">SecNumAcadémie</span>
+                                <span class="writing-item-subtitle"><span class="writing-item-org">ANSSI</span> · <span data-i18n="cert.anssi.desc">Fondamentaux de la cybersécurité : hygiène numérique, cryptographie, sécurité réseau.</span></span>
+                            </p>
+                            <span class="writing-date" data-i18n="cert.date.juil">Juil. 2025</span>
                         </div>
-                        <div class="cert-body">
-                            <span class="cert-org">ANSSI</span>
-                            <h4>SecNumAcad&eacute;mie</h4>
-                            <p class="cert-desc" data-i18n="cert.anssi.desc">Fondamentaux de la
-                                cybers&eacute;curit&eacute; : hygi&egrave;ne num&eacute;rique, cryptographie,
-                                s&eacute;curit&eacute; r&eacute;seau.</p>
+
+                        <div class="writing-item">
+                            <span class="writing-thumbnail writing-thumbnail-image writing-thumbnail-organization" aria-hidden="true">
+                                <img src="assets/cnil-logo.png" alt="" width="311" height="162">
+                            </span>
+                            <p class="writing-item-title">
+                                <span class="writing-item-text">Atelier RGPD</span>
+                                <span class="writing-item-subtitle"><span class="writing-item-org">CNIL</span> · <span data-i18n="cert.cnil.desc">Protection des données personnelles, conformité RGPD et droits des utilisateurs.</span></span>
+                            </p>
+                            <span class="writing-date" data-i18n="cert.date.mai">Mai 2025</span>
                         </div>
-                        <span class="cert-date" data-i18n="cert.date.juil">Juil. 2025</span>
+
+                        <div class="writing-item">
+                            <span class="writing-thumbnail writing-thumbnail-image writing-thumbnail-organization" aria-hidden="true">
+                                <img src="assets/fun-mooc-logo.svg" alt="" width="573" height="327">
+                            </span>
+                            <p class="writing-item-title">
+                                <span class="writing-item-text">L'IA et moi : Éthique</span>
+                                <span class="writing-item-subtitle"><span class="writing-item-org">Fun MOOC</span> · <span data-i18n="cert.ia.desc">Enjeux éthiques de l'IA, biais algorithmiques, IA responsable et gouvernance.</span></span>
+                            </p>
+                            <span class="writing-date" data-i18n="cert.date.juin">Juin 2025</span>
+                        </div>
+
                     </div>
-
-                    <div class="cert-card">
-                        <div class="cert-icon-wrap">
-                            <i class="fas fa-user-shield"></i>
-                        </div>
-                        <div class="cert-body">
-                            <span class="cert-org">CNIL</span>
-                            <h4>Atelier RGPD</h4>
-                            <p class="cert-desc" data-i18n="cert.cnil.desc">Protection des donn&eacute;es personnelles,
-                                conformit&eacute; RGPD et droits des utilisateurs.</p>
-                        </div>
-                        <span class="cert-date" data-i18n="cert.date.mai">Mai 2025</span>
-                    </div>
-
-                    <div class="cert-card">
-                        <div class="cert-icon-wrap">
-                            <i class="fas fa-robot"></i>
-                        </div>
-                        <div class="cert-body">
-                            <span class="cert-org">Fun MOOC</span>
-                            <h4>L'IA et moi : &Eacute;thique</h4>
-                            <p class="cert-desc" data-i18n="cert.ia.desc">Enjeux &eacute;thiques de l\'IA, biais
-                                algorithmiques, IA responsable et gouvernance.</p>
-                        </div>
-                        <span class="cert-date" data-i18n="cert.date.juin">Juin 2025</span>
-                    </div>
-
                 </div>
             </div>
 
         </div>
     </section>
 
-    <script>
-        // Le script de gestion des onglets n'est plus nécessaire avec la grille Bento
-        // Mais nous pouvons ajouter un petit effet d'apparition si désiré
-    </script>
-    <section id="other">
-        <div class="secondary-nav">
-            <nav class="sub-nav">
-                <ul>
-                    <li><a href="#" class="sub-nav-link active" data-tab="design"
-                            data-i18n="other.nav.engagements">Engagements</a></li>
-                    <li><a href="#" class="sub-nav-link" data-tab="engineering" data-i18n="other.nav.salon">Salon</a>
-                    </li>
-                    <li><a href="#" class="sub-nav-link" data-tab="photography"
-                            data-i18n="other.nav.sport">Sport/Autres</a></li>
-                </ul>
+    <footer id="contact" class="site-footer">
+        <div class="footer-constellation" aria-hidden="true">
+            <canvas id="footer-constellation"></canvas>
+        </div>
+        <div class="footer-inner">
+            <p class="footer-copyright" data-i18n="footer">© 2026 Loic Ngassa. Tous droits réservés.</p>
+            <nav class="footer-links" aria-label="Contact">
+                <a href="mailto:yannngassa35@gmail.com" class="footer-link">Email</a>
+                <a href="https://www.linkedin.com/in/loïc-ngassa/" target="_blank" rel="noopener noreferrer" class="footer-link">LinkedIn</a>
+                <a href="https://github.com/longa16" target="_blank" rel="noopener noreferrer" class="footer-link">GitHub</a>
+                <a href="https://x.com/WangJim14" target="_blank" rel="noopener noreferrer" class="footer-link">X</a>
             </nav>
         </div>
-
-        <main class="tab-content-container">
-            <div class="tab-content active" id="design-content">
-                <div class="content-grid">
-                    <article class="content-card">
-                        <h3 data-i18n="civic.title">Service Civique</h3>
-                        <h5>EA Le Sextant</h5>
-                        <p data-i18n="civic.desc">Agir pour les personnes en situation de handicap.</p><span
-                            class="date" data-i18n="civic.date">Avril - Sept 2025</span>
-                    </article>
-                    <article class="content-card">
-                        <h3 data-i18n="mentor.title">Mentorat</h3>
-                        <h5>AFEV</h5>
-                        <p data-i18n="mentor.desc">Accompagnement éducatif.</p><span class="date">2023-2024</span>
-                    </article>
-                </div>
-                <div class="experience-carousel">
-                    <div class="carousel-container">
-                        <div class="carousel-track"></div><button class="carousel-nav prev">←</button><button
-                            class="carousel-nav next">→</button>
-                    </div>
-                    <div class="carousel-dots"></div>
-                </div>
-            </div>
-
-            <div class="tab-content" id="engineering-content">
-                <div class="content-grid">
-                    <article class="content-card">
-                        <h3 data-i18n="viva.title">VivaTech 2025</h3>
-                        <p data-i18n="viva.desc">Salon innovation Paris.</p><span class="date"
-                            data-i18n="viva.date">2025</span>
-                    </article>
-                    <article class="content-card">
-                        <h3>ICMAIE</h3>
-                        <p data-i18n="icmaie.desc">Conférence IA & Métavers.</p><span class="date"
-                            data-i18n="viva.date">2025</span>
-                    </article>
-                </div>
-                <div class="experience-carousel">
-                    <div class="carousel-container">
-                        <div class="carousel-track"></div><button class="carousel-nav prev">←</button><button
-                            class="carousel-nav next">→</button>
-                    </div>
-                    <div class="carousel-dots"></div>
-                </div>
-            </div>
-
-            <div class="tab-content" id="photography-content">
-                <div class="content-grid">
-                    <article class="content-card">
-                        <h3>Basketball</h3>
-                        <p data-i18n="basket.desc">Passion et compétition.</p><span class="date"
-                            data-i18n="basket.date">2013-Présent</span>
-                    </article>
-                </div>
-                <div class="experience-carousel">
-                    <div class="carousel-container">
-                        <div class="carousel-track"></div><button class="carousel-nav prev">←</button><button
-                            class="carousel-nav next">→</button>
-                    </div>
-                    <div class="carousel-dots"></div>
-                </div>
-            </div>
-        </main>
-    </section>
-
-    <section id="contact">
-        <main class="contact-container">
-            <div class="social-sidebar">
-                <div class="social-glass-card">
-                    <div class="social-links">
-                        <a href="https://www.linkedin.com/in/loïc-ngassa/" target="_blank" class="social-link"><i
-                                class="fab fa-linkedin-in"></i><span>LinkedIn</span></a>
-                        <a href="https://github.com/longa16" target="_blank" class="social-link"><i
-                                class="fab fa-github"></i><span>GitHub</span></a>
-                        <a href="https://x.com/WangJim14" target="_blank" class="social-link"><i
-                                class="fab fa-twitter"></i><span>Twitter</span></a>
-                        <a href="mailto:yannngassa35@gmail.com" class="social-link"><i
-                                class="fas fa-envelope"></i><span>Email</span></a>
-                    </div>
-                </div>
-            </div>
-        </main>
-    </section>
-
-    <footer>
-        <p data-i18n="footer">© 2025 — Conçu avec intention</p>
     </footer>
 
-    <script>
-        document.addEventListener('DOMContentLoaded', () => {
-            const buttons = document.querySelectorAll('.work-nav .nav-item button');
-            if (buttons.length > 0) {
-                buttons.forEach(button => {
-                    button.addEventListener('click', () => {
-                        document.querySelectorAll('.work-nav .nav-item button').forEach(btn => btn.classList.remove('active'));
-                        document.querySelectorAll('.work-content .content-section').forEach(section => section.classList.remove('active'));
-
-                        button.classList.add('active');
-                        const sectionId = button.getAttribute('data-section');
-                        const targetSection = document.getElementById(sectionId);
-                        if (targetSection) targetSection.classList.add('active');
-                    });
-                });
-            }
-        });
-    </script>
 </body>
 
 </html>

@@ -1,0 +1,168 @@
+/* ===== Navigation par onglets de la section Work ===== */
+#work {
+    margin-bottom: 1rem;
+    background: var(--page-bg);
+}
+
+.work-container {
+    gap: 2.5rem;
+}
+
+.work-tabs {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    width: fit-content;
+    max-width: 100%;
+    margin: 0;
+    padding: 0.45rem;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: 18px;
+    box-shadow: none;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+}
+
+.work-tabs::-webkit-scrollbar {
+    display: none;
+}
+
+.work-tab {
+    appearance: none;
+    flex: 0 0 auto;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.55rem;
+    padding: 0.75rem 1.1rem;
+    border: 0;
+    border-radius: 12px;
+    background: transparent;
+    color: #6e6e73;
+    font-family: Roboto, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 500;
+    line-height: 1;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.work-tab i {
+    width: 18px;
+    font-size: 1rem;
+    text-align: center;
+}
+
+.work-tab:hover {
+    color: #1d1d1f;
+    background: rgba(29, 29, 31, 0.05);
+}
+
+.work-tab.active,
+.work-tab[aria-selected="true"] {
+    color: #1d1d1f;
+    background: #e8e8ed;
+    box-shadow: 0 2px 8px rgba(29, 29, 31, 0.08);
+}
+
+.work-tab:focus-visible,
+.work-panel:focus-visible {
+    outline: 2px solid #e86f3c;
+    outline-offset: 3px;
+}
+
+/* Seul le panneau sélectionné est rendu visible. */
+.work-panel[hidden] {
+    display: none !important;
+}
+
+.work-panel.active {
+    display: block;
+    animation: workPanelIn 0.3s ease-out;
+}
+
+/* État vide temporaire de l'onglet Hackatons. */
+.hackathons-empty {
+    min-height: 320px;
+    padding: 2rem;
+    background: rgba(255, 255, 255, 0.35);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    border-radius: 24px;
+}
+
+.hackathons-empty-content {
+    min-height: 256px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    text-align: center;
+}
+
+.hackathons-empty-content i {
+    color: #86868b;
+    font-size: 2rem;
+}
+
+.hackathons-empty-content p {
+    max-width: 420px;
+    color: #6e6e73;
+    font-size: 1rem;
+    line-height: 1.6;
+}
+
+@keyframes workPanelIn {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 700px) {
+    .work-container {
+        gap: 2rem;
+        padding: 2rem 1.25rem;
+    }
+
+    .work-tabs {
+        width: 100%;
+        padding: 0.4rem;
+        border-radius: 16px;
+    }
+
+    .work-tab {
+        gap: 0.45rem;
+        padding: 0.7rem 0.85rem;
+        font-size: 0.8rem;
+    }
+
+    .hackathons-empty {
+        min-height: 260px;
+        padding: 1.5rem;
+    }
+
+    .hackathons-empty-content {
+        min-height: 212px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .work-tab {
+        transition: none;
+    }
+
+    .work-panel.active {
+        animation: none;
+    }
+}

@@ -1,5 +1,6 @@
 :root {
     --aluminum: #e8e8e8;
+    --page-bg: #ffffff;
     --space-gray: #1d1d1f;
     --glass: rgba(255, 255, 255, 0.08);
     --transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
@@ -16,7 +17,7 @@ body {
     font-weight: 300;
     line-height: 1.6;
     color: var(--space-gray);
-    background-color: var(--aluminum);
+    background-color: var(--page-bg);
     overflow-x: hidden;
     min-height: 100vh;
     display: flex;
@@ -29,6 +30,7 @@ header {
     top: 0;
     width: 100%;
     padding: 1.5rem;
+    background: var(--page-bg);
     backdrop-filter: blur(10px);
     -webkit-backdrop-filter: blur(10px);
     border-bottom: 1px solid var(--glass);
@@ -115,105 +117,226 @@ header {
 
 /* ===== Hero Intro (section fusionnée Home + About) ===== */
 .hero-intro {
-    min-height: 100vh;
+    min-height: auto;
     display: flex;
     align-items: center;
-    justify-content: center;
-    padding: 6rem 2rem 3rem;
+    justify-content: flex-start;
+    padding: clamp(4rem, 8vw, 7rem) clamp(1.25rem, 5vw, 5rem);
+    padding-bottom: 1rem;
+    background: var(--page-bg);
 }
 
 .hero-intro-inner {
     display: grid;
-    grid-template-columns: auto 1fr;
-    gap: 4rem;
+    grid-template-columns: minmax(200px, 240px) minmax(0, 1fr);
+    gap: clamp(2rem, 4vw, 4rem);
     align-items: center;
-    max-width: 1000px;
+    max-width: 1050px;
     width: 100%;
+    margin: 0;
+    text-align: left;
 }
 
-/* Colonne gauche */
+/* Colonne gauche : portrait détouré, sans cadre */
 .hero-identity {
     display: flex;
     flex-direction: column;
-    align-items: center;
-    gap: 0.75rem;
+    align-items: flex-start;
+    gap: 1rem;
+    min-width: 0;
 }
 
 .hero-identity .profile-img {
-    width: 180px;
-    height: 180px;
-    border-radius: 50%;
-    object-fit: cover;
-    border: 3px solid rgba(29, 29, 31, 0.1);
-    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.1);
-    transition: var(--transition);
+    width: min(100%, 240px);
+    height: auto;
+    max-height: 360px;
+    object-fit: contain;
+    object-position: center bottom;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    background: transparent;
+    filter: drop-shadow(0 16px 20px rgba(29, 29, 31, 0.08));
+    transition: transform 0.4s cubic-bezier(0.25, 0.8, 0.25, 1), filter 0.4s ease;
     display: block;
     margin: 0;
 }
 
 .hero-identity .profile-img:hover {
-    transform: scale(1.03);
-    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15);
+    transform: translateY(-4px);
+    filter: drop-shadow(0 20px 24px rgba(29, 29, 31, 0.12));
 }
 
-.hero-location {
-    font-size: 0.8rem;
-    opacity: 0.5;
-    letter-spacing: 0.5px;
-}
-
-.hero-location i {
-    margin-right: 4px;
-}
-
-/* Colonne droite */
+/* Colonne droite : composition éditoriale alignée à gauche */
 .hero-content {
     display: flex;
     flex-direction: column;
-    gap: 1.25rem;
+    align-items: flex-start;
+    gap: 1.5rem;
+    min-width: 0;
+    text-align: left;
+    font-family: Roboto, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+.hero-heading {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.35rem;
 }
 
 .hero-name {
-    font-size: clamp(2rem, 5vw, 3.5rem);
-    font-weight: 300;
-    letter-spacing: -1px;
+    font-size: clamp(1.75rem, 3vw, 2.25rem);
+    font-weight: 700;
+    letter-spacing: -0.04em;
     line-height: 1.1;
     margin: 0;
+    color: var(--space-gray);
 }
 
 .name-accent {
-    font-weight: 500;
+    font-weight: inherit;
 }
 
 .hero-title {
-    font-size: 1rem;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    opacity: 0.5;
+    font-size: clamp(1rem, 1.6vw, 1.15rem);
+    letter-spacing: 0;
+    text-transform: none;
+    color: #a3a3a8;
+    opacity: 1;
     font-weight: 400;
     margin: 0;
 }
 
 .hero-bio {
-    font-size: 1rem;
-    line-height: 1.7;
-    max-width: 520px;
-    color: #444;
+    font-size: clamp(1rem, 1.5vw, 1.2rem);
+    line-height: 1.6;
+    max-width: 700px;
+    color: #2c2c2e;
     margin: 0;
+    letter-spacing: -0.015em;
+    font-weight: 400;
 }
 
 .hero-bio strong {
     color: var(--space-gray);
-    font-weight: 500;
+    font-weight: 700;
+    text-decoration: underline;
+    text-decoration-style: dotted;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 5px;
 }
 
-/* Quote discrète */
+/* Liens rapides sous forme d'icônes */
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+.hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 0.75rem;
+    margin-top: 0.25rem;
+}
+
+.hero-icon-link {
+    position: relative;
+    flex: 0 0 auto;
+    width: 40px;
+    height: 40px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgba(29, 29, 31, 0.14);
+    border-radius: 50%;
+    background: transparent;
+    color: var(--space-gray);
+    text-decoration: none;
+    transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.hero-icon-link i {
+    font-size: 1.1rem;
+    line-height: 1;
+}
+
+.hero-icon-svg {
+    display: block;
+    flex: 0 0 auto;
+    width: 1.05rem;
+    height: 1.05rem;
+}
+
+.hero-icon-link:hover {
+    color: #ffffff;
+    background: var(--space-gray);
+    border-color: var(--space-gray);
+    transform: translateY(-2px);
+}
+
+.hero-icon-link:focus-visible {
+    outline: 2px solid #e86f3c;
+    outline-offset: 3px;
+}
+
+.hero-icon-cv {
+    color: #e86f3c;
+    border-color: rgba(232, 111, 60, 0.45);
+}
+
+.hero-icon-cv:hover {
+    color: #ffffff;
+    background: #e86f3c;
+    border-color: #e86f3c;
+}
+
+.hero-icon-tooltip {
+    position: absolute;
+    bottom: calc(100% + 8px);
+    left: 50%;
+    z-index: 5;
+    padding: 0.35rem 0.55rem;
+    border-radius: 6px;
+    background: var(--space-gray);
+    color: #ffffff;
+    font-size: 0.7rem;
+    font-weight: 400;
+    line-height: 1.2;
+    white-space: nowrap;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translate(-50%, 4px);
+    transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s ease;
+}
+
+.hero-icon-link:hover .hero-icon-tooltip,
+.hero-icon-link:focus-visible .hero-icon-tooltip {
+    opacity: 1;
+    visibility: visible;
+    transform: translate(-50%, 0);
+}
+
+/* Citation conservée, mais plus discrète */
 .hero-quote {
-    border-left: 2px solid rgba(29, 29, 31, 0.15);
-    padding-left: 1rem;
+    max-width: 650px;
+    border-left: 0;
+    border-top: 1px solid rgba(29, 29, 31, 0.12);
+    padding: 1rem 0 0;
     margin: 0;
-    font-size: 0.85rem;
-    opacity: 0.55;
+    color: #8a8a8e;
+    font-size: 0.8rem;
+    opacity: 1;
     font-style: normal;
     line-height: 1.5;
 }
@@ -221,99 +344,79 @@ header {
 .hero-quote cite {
     display: block;
     margin-top: 0.3rem;
-    font-size: 0.8rem;
+    font-size: 0.75rem;
     opacity: 0.8;
 }
 
-/* Responsive */
+/* Responsive : le texte reste aligné à gauche sur tous les écrans */
+@media (max-width: 900px) {
+    .hero-intro-inner {
+        grid-template-columns: minmax(180px, 220px) minmax(0, 1fr);
+        gap: 2rem;
+    }
+}
+
 @media (max-width: 700px) {
+    .hero-intro {
+        min-height: auto;
+        padding-top: 3.5rem;
+    }
+
     .hero-intro-inner {
         grid-template-columns: 1fr;
-        text-align: center;
-        gap: 2rem;
+        text-align: left;
+        gap: 2.5rem;
+    }
+
+    .hero-identity {
+        align-items: flex-start;
     }
 
     .hero-identity .profile-img {
-        width: 130px;
-        height: 130px;
+        width: min(58vw, 190px);
+        max-height: none;
+    }
+
+    .hero-content {
+        align-items: flex-start;
+        gap: 1.25rem;
+        text-align: left;
     }
 
     .hero-bio {
         max-width: 100%;
     }
 
-    .hero-quote {
-        border-left: none;
-        padding-left: 0;
-        border-top: 1px solid rgba(29, 29, 31, 0.1);
-        padding-top: 1rem;
-    }
-
-    .hero-btns {
-        justify-content: center;
+    .hero-actions {
+        justify-content: flex-start;
+        gap: 0.65rem;
     }
 }
 
-/* --- NOUVEAUX STYLES POUR LES BOUTONS --- */
-.hero-btns {
-    display: flex;
-    gap: 1.5rem;
-    margin-top: 1rem;
-}
-
-.btn {
-    padding: 1rem 2rem;
-    border-radius: 50px;
-    text-decoration: none;
-    font-size: 1rem;
-    font-weight: 500;
-    transition: var(--transition);
-    border: 1px solid var(--space-gray);
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-}
-
-/* Bouton Principal (CV) : Fond sombre, texte clair */
-.btn-primary {
-    background-color: var(--space-gray);
-    color: white;
-}
-
-.btn-primary:hover {
-    background-color: #3a3a3c;
-    transform: translateY(-3px);
-    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
-}
-
-/* Bouton Secondaire (Contact) : Fond transparent, bordure sombre */
-.btn-secondary {
-    background-color: transparent;
-    color: var(--space-gray);
-}
-
-.btn-secondary:hover {
-    background-color: rgba(0, 0, 0, 0.05);
-    transform: translateY(-3px);
-}
-
-/* Adaptation Mobile pour les boutons */
-@media (max-width: 768px) {
-    .hero-btns {
-        flex-direction: column;
-        width: 100%;
-        max-width: 300px;
+@media (max-width: 480px) {
+    .hero-actions {
+        gap: 0.6rem;
     }
 
-    .btn {
-        width: 100%;
-        text-align: center;
+    .hero-icon-link {
+        width: 36px;
+        height: 36px;
+    }
+
+    .hero-icon-link i {
+        font-size: 1rem;
+    }
+
+    .hero-icon-svg {
+        width: 1rem;
+        height: 1rem;
     }
 }
 
 /* Smooth scroll & section offsets (migrated from inline HTML <style>) */
 html {
     scroll-behavior: smooth;
+    background: var(--page-bg);
 }
 
 section {
@@ -346,8 +449,7 @@ section:not(:last-of-type) {
     height: 100vh;
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
-    /* Opacité corrigée : était rgba(255,255,255,0.08) — quasi invisible */
-    background: rgba(232, 232, 232, 0.92);
+    background: var(--page-bg);
     display: none;
     justify-content: center;
     align-items: center;

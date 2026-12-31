@@ -9,40 +9,49 @@ const translations = {
         // Hero
         "hero.location": "<i class=\"fas fa-map-marker-alt\"></i> France",
         "hero.title": "Ingénieur ML & IA",
-        "hero.bio": "Ingénieur en informatique, je me spécialise en <strong>Machine Learning</strong> et <strong>Deep Learning</strong>. Je construis, déploie et monitore des modèles de machine learning et des solutions IA concrètes des pipelines RAG aux agents autonomes, en passant par la computer vision et l'optimisation de l'inférence des solutions.",
+        "hero.bio": "Ingénieur en informatique spécialisé en deep learning et en systèmes intelligents, je conçois, entraîne et déploie des modèles robustes en m’appuyant sur une compréhension approfondie des architectures neuronales. Mon terrain de jeu s’étend de l’<strong>optimisation de l’inférence</strong> sous contraintes matérielles à la <strong>robotique</strong>, en passant par la <strong>computer vision</strong> et les <strong>systèmes d’IA autonomes</strong>.",
         "hero.btn.cv": "Télécharger mon CV",
         "hero.btn.contact": "Contactez-moi",
-        "hero.quote": "<i>&ldquo;L'IA est une extension de l'intelligence humaine, pas une menace.&rdquo;</i><cite>— Yann LeCun</cite>",
+        "hero.quote": "<i>&ldquo;L'IA est une extension de l'intelligence humaine, pas une menace.&rdquo;</i><cite>Yann LeCun</cite>",
 
         // Tech Stack
         "tech.title": "Stack Technique",
 
         // Projets
         "projects.title": "Projets",
+        "projects.previous": "Projet précédent",
+        "projects.next": "Projet suivant",
+        "writings.title": "writings",
+        "writings.empty": "Les writings seront bientôt disponibles.",
+        "writings.comingSoon": "Bientôt disponible",
+        "work.tabs.projects": "Projets",
+        "work.tabs.openSource": "Open source",
+        "work.tabs.hackathons": "Hackatons",
+        "work.tabs.certifications": "Certifications",
+        "openSource.pytorch": "Contribution à PyTorch",
+        "openSource.vllm": "Contribution à vLLM",
+        "openSource.contribution": "Contribution",
+        "hackathons.distill.desc": "Distillation de Kimi sur Nemotron",
 
-        // CIMES
-        "cimes.title": "CIMES Analyse Granulométrique IA",
-        "cimes.desc": "Application industrielle d'analyse granulométrique par vision artificielle (flux RTSP temps réel). Segmentation YOLO-OBB sur GPU, analyse morphologique scikit-image, courbes interactives, rapports PDF et système de licence hors-ligne RSA. Utilisée en production pour l'analyse de ballast.",
-        
-        // Longa
-        "longa.title": "Longa Assistant IA Recruiter",
-        "longa.desc": "Assistant RAG conversationnel répondant aux questions des recruteurs à partir de mes documents personnels. Architecture hybride MMR + BM25 avec reranker cross-encoder MMarco. Génération via Gemini Flash et évaluation des perfommances avec RAGAS.",
-        
+        // Atlas
+        "atlas.title": "Atlas : LLM from Scratch",
+        "atlas.desc": "Implémentation pédagogique d'un modèle de langage decoder-only en PyTorch : tokenization BPE, embeddings, attention multi-têtes causale et blocs Transformer construits from scratch, avec entraînement et génération de texte.",
+
+        // LoRA to vLLM
+        "lora.title": "LoRA to vLLM",
+        "lora.desc": "Pipeline LLM de bout en bout : fine-tuning QLoRA pour le function calling, quantization, serving avec vLLM et benchmarks de précision, de débit et de latence.",
+
+        // E-Agent
+        "eagent.title": "E-Agent : Assistant Email IA",
+        "eagent.desc": "Agent IA connecté à Gmail via Google OAuth : lecture, tri et résumés de la boîte, réponses rédigées avec validation humaine, interface web et bot Discord. Qwen 3.8 27B, Whisper et Orpheus via Groq.",
+
         // Time Series
         "timeseries.title": "Sales Forecasting",
         "timeseries.desc": "Prévision des ventes sur 90 jours à partir d'une série temporelle quotidienne multi-magasins (dataset Kaggle). Analyse des tendances et saisonnalités, modélisation Prophet. Évaluation MAE & MAPE pour optimiser la planification logistique et les stocks.",
-        
-        // E-Agent
-        "eagent.title": "E-Agent mon assistant Email IA",
-        "eagent.desc": "Agent autonome connecté à Gmail via OAuth2 : résumés et classification avec Qwen 3.8 27B, dictée vocale Whisper, lecture TTS Orpheus. Contrôlable en langage naturel via Discord. Déployé sur Railway.",
-        
-        // NLP
-        "nlp.title": "NLP Insight et Topic Mining",
-        "nlp.desc": "Extraction automatique d'insights depuis des milliers d'avis clients e-commerce. Topic Modeling NMF + TF-IDF pour identifier les points de friction (ex. guide des tailles) sans lecture manuelle. Résultat : recommandation stratégique actionnables pour réduire le taux de retours.",
-        
-        // RFM
-        "rfm.title": "Segmentation RFM",
-        "rfm.desc": "Clustering client e-commerce (K-Means) sur le dataset Online Retail. Segmentation RFM (Recency, Frequency, Monetary) pour identifier les profils VIP, dormants et à risque, et orienter les actions marketing.",
+
+        // SAM Contractors
+        "sam.title": "GovContractAI",
+        "sam.desc": "Plateforme d'accompagnement aux marchés publics américains : ingestion SAM.gov, espaces entreprises sécurisés, catalogue filtrable, scoring des opportunités et décisions Bid/No-Bid avec analyse Groq et audit.",
 
         // Autres Réalisations
         "others.title": "Autres Réalisations",
@@ -87,7 +96,7 @@ const translations = {
         "basket.date": "2013-Présent",
 
         // Footer
-        "footer": "© 2025 — Conçu avec intention"
+        "footer": "© 2026 Loic Ngassa. Tous droits réservés."
     },
     en: {
         // Navigation
@@ -99,40 +108,49 @@ const translations = {
         // Hero
         "hero.location": "<i class=\"fas fa-map-marker-alt\"></i> France",
         "hero.title": "ML & AI Engineer",
-        "hero.bio": "Computer engineer specializing in <strong>Machine Learning</strong> and <strong>Deep Learning</strong>. I build, deploy, and monitor machine learning models and concrete AI solutions—from RAG pipelines to autonomous agents, computer vision, and inference optimization.",
+        "hero.bio": "Computer engineer specializing in deep learning and intelligent systems, I design, train and deploy robust models grounded in a deep understanding of neural architectures. My work ranges from <strong>inference optimization</strong> under hardware constraints to <strong>robotics</strong>, including <strong>computer vision</strong> and <strong>autonomous AI systems</strong>.",
         "hero.btn.cv": "Download my Resume",
         "hero.btn.contact": "Contact Me",
-        "hero.quote": "<i>&ldquo;AI is an extension of human intelligence, not a threat.&rdquo;</i><cite>— Yann LeCun</cite>",
+        "hero.quote": "<i>&ldquo;AI is an extension of human intelligence, not a threat.&rdquo;</i><cite>Yann LeCun</cite>",
 
         // Tech Stack
         "tech.title": "Tech Stack",
 
         // Projets
         "projects.title": "Projects",
+        "projects.previous": "Previous project",
+        "projects.next": "Next project",
+        "writings.title": "writings",
+        "writings.empty": "Writings will be available soon.",
+        "writings.comingSoon": "Coming soon",
+        "work.tabs.projects": "Projects",
+        "work.tabs.openSource": "Open source",
+        "work.tabs.hackathons": "Hackatons",
+        "work.tabs.certifications": "Certifications",
+        "openSource.pytorch": "Contribution to PyTorch",
+        "openSource.vllm": "Contribution to vLLM",
+        "openSource.contribution": "Contribution",
+        "hackathons.distill.desc": "Distillation of Kimi on Nemotron",
 
-        // CIMES
-        "cimes.title": "CIMES AI Particle Analysis",
-        "cimes.desc": "Industrial machine vision application for particle size analysis (real-time RTSP stream). GPU-accelerated YOLO-OBB segmentation, scikit-image morphological analysis, interactive plotting, PDF reports, and offline RSA licensing. Used in production for ballast analysis.",
-        
-        // Longa
-        "longa.title": "Longa AI Recruiter Assistant",
-        "longa.desc": "Conversational RAG assistant answering recruiter questions using my personal documents. Hybrid MMR + BM25 architecture with MMarco cross-encoder reranker. Generation via Gemini Flash and performance evaluation using RAGAS.",
-        
+        // Atlas
+        "atlas.title": "Atlas: LLM from Scratch",
+        "atlas.desc": "A learning-focused decoder-only language model built with PyTorch: byte-level BPE tokenization, embeddings, causal multi-head attention and Transformer blocks implemented from scratch, with training and text generation.",
+
+        // LoRA to vLLM
+        "lora.title": "LoRA to vLLM",
+        "lora.desc": "End-to-end LLM pipeline: QLoRA fine-tuning for function calling, quantization and vLLM serving, with benchmarks of tool-call accuracy, throughput and latency.",
+
+        // E-Agent
+        "eagent.title": "E-Agent: AI Email Assistant",
+        "eagent.desc": "AI email agent connected to Gmail through Google OAuth: inbox reading, triage and summaries, draft replies with human validation, web interface and Discord bot. Powered by Qwen 3.8 27B, Whisper and Orpheus through Groq.",
+
         // Time Series
         "timeseries.title": "Sales Forecasting",
         "timeseries.desc": "90-day multi-store daily sales forecasting (Kaggle dataset). Trend and seasonality analysis, Prophet modeling. Evaluated via MAE & MAPE to optimize inventory and logistics planning.",
-        
-        // E-Agent
-        "eagent.title": "E-Agent AI Email Assistant",
-        "eagent.desc": "Autonomous agent connected to Gmail via OAuth2: summaries and classification powered by Qwen 3.8 27B, Whisper voice dictation, Orpheus TTS reading. Natural language control via Discord. Deployed on Railway.",
-        
-        // NLP
-        "nlp.title": "NLP Insight & Topic Mining",
-        "nlp.desc": "Automated insights extraction from thousands of e-commerce customer reviews. NMF + TF-IDF Topic Modeling to identify friction points (e.g., sizing guides) without manual reading. Result: actionable strategic recommendations to reduce return rates.",
-        
-        // RFM
-        "rfm.title": "RFM Segmentation",
-        "rfm.desc": "E-commerce customer clustering (K-Means) on the Online Retail dataset. RFM (Recency, Frequency, Monetary) segmentation to identify VIP, dormant, and at-risk profiles, guiding targeted marketing campaigns.",
+
+        // SAM Contractors
+        "sam.title": "GovContractAI",
+        "sam.desc": "Platform supporting companies bidding for US public contracts: SAM.gov ingestion, secure company workspaces, filterable opportunity catalog, scoring and Bid/No-Bid decisions with Groq analysis and audit trails.",
 
         // Autres Réalisations
         "others.title": "Other Projects",
@@ -177,7 +195,7 @@ const translations = {
         "basket.date": "2013-Present",
 
         // Footer
-        "footer": "© 2025 — Designed with intention"
+        "footer": "© 2026 Loic Ngassa. All rights reserved."
     }
 };
 
@@ -203,7 +221,7 @@ function updateContent(lang) {
     // Update dynamically created burger menu links
     setTimeout(() => {
         const links = document.querySelectorAll('.nav-links a');
-        const map = ["nav.home", "nav.work", "nav.other", "nav.contact"];
+        const map = ["nav.home", "nav.work", "nav.contact"];
         links.forEach((a, i) => {
             if(map[i]) a.innerHTML = translations[lang][map[i]];
         });
