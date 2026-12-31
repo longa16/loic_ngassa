@@ -1,51 +1,49 @@
-// Initialisation du Menu Burger
-const burger = document.querySelector('.menu-burger');
-const nav = document.createElement('div');
-nav.className = 'fullscreen-menu';
-const navLinks = document.createElement('ul');
-navLinks.className = 'nav-links';
+// Gestion du thème clair et gris foncé
+const themeToggle = document.querySelector('.theme-toggle');
+const root = document.documentElement;
 
-// MODIFICATION ICI : Utilisation des ID (#) au lieu des fichiers .html
-const links = [
-    { text: 'Profil', href: '#home' },
-    { text: 'Projets', href: '#work' },
-    { text: 'Contact', href: '#contact' }
-];
+function updateThemeToggle() {
+    if (!themeToggle) return;
 
-links.forEach(link => {
-    const li = document.createElement('li');
-    const a = document.createElement('a');
-    a.href = link.href;
-    a.textContent = link.text;
+    const isDark = root.dataset.theme === 'dark';
+    const key = isDark ? 'theme.light' : 'theme.dark';
+    const fallback = isDark ? 'Activer le thème blanc' : 'Activer le thème gris foncé';
+    const languageTranslations = typeof translations !== 'undefined' && typeof currentLang !== 'undefined'
+        ? translations[currentLang]
+        : null;
+    const label = languageTranslations && languageTranslations[key]
+        ? languageTranslations[key]
+        : fallback;
 
-    // Fermer le menu quand on clique sur un lien
-    a.addEventListener('click', () => {
-        burger.classList.remove('active');
-        nav.style.display = 'none';
-        document.body.style.overflow = 'auto';
-    });
+    themeToggle.setAttribute('aria-pressed', String(isDark));
+    themeToggle.setAttribute('aria-label', label);
+    themeToggle.title = label;
+}
 
-    li.appendChild(a);
-    navLinks.appendChild(li);
-});
+function applyTheme(theme, persist = false) {
+    const nextTheme = theme === 'dark' ? 'dark' : 'light';
+    root.dataset.theme = nextTheme;
 
-nav.appendChild(navLinks);
-nav.style.display = 'none';
-document.body.appendChild(nav);
-
-// Gestion du clic sur le burger
-burger.addEventListener('click', () => {
-    burger.classList.toggle('active');
-    if (nav.style.display === 'none' || !nav.style.display) {
-        nav.style.display = 'flex';
-        document.body.style.overflow = 'hidden';
-    } else {
-        nav.style.display = 'none';
-        document.body.style.overflow = 'auto';
+    if (persist) {
+        localStorage.setItem('preferredTheme', nextTheme);
     }
-});
 
+    updateThemeToggle();
+    window.dispatchEvent(new CustomEvent('themechange', {
+        detail: { theme: nextTheme }
+    }));
+}
 
+function setupThemeToggle() {
+    const savedTheme = localStorage.getItem('preferredTheme');
+    applyTheme(savedTheme === 'dark' ? 'dark' : 'light');
+
+    if (!themeToggle) return;
+
+    themeToggle.addEventListener('click', () => {
+        applyTheme(root.dataset.theme === 'dark' ? 'light' : 'dark', true);
+    });
+}
 
 function setupLanguageSwitcher() {
     // Initialisation
@@ -62,5 +60,6 @@ function setupLanguageSwitcher() {
     });
 }
 
-// Démarrer le système de traduction
+// Démarrer le thème et le système de traduction
+setupThemeToggle();
 setupLanguageSwitcher();

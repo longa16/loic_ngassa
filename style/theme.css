@@ -1,0 +1,234 @@
+/* ===== Thème clair et gris foncé ===== */
+:root {
+    color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+    color-scheme: dark;
+    --page-bg: #242426;
+    --aluminum: #3a3a3c;
+    --glass: rgba(255, 255, 255, 0.12);
+    --card-bg: rgba(50, 50, 52, 0.92);
+}
+
+body,
+header {
+    transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+}
+
+/* Bouton de thème du header */
+.theme-toggle {
+    width: 38px;
+    height: 38px;
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    border: 1px solid rgba(29, 29, 31, 0.16);
+    border-radius: 50%;
+    background: transparent;
+    color: var(--space-gray);
+    cursor: pointer;
+    transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.theme-toggle:hover {
+    background: rgba(29, 29, 31, 0.06);
+    transform: translateY(-1px);
+}
+
+.theme-toggle:focus-visible {
+    outline: 2px solid #e86f3c;
+    outline-offset: 3px;
+}
+
+.theme-toggle svg {
+    display: block;
+    width: 18px;
+    height: 18px;
+}
+
+.theme-toggle .theme-icon-sun {
+    display: none;
+}
+
+:root[data-theme="dark"] .theme-toggle .theme-icon-sun {
+    display: block;
+}
+
+:root[data-theme="dark"] .theme-toggle .theme-icon-moon {
+    display: none;
+}
+
+/* Header et profil */
+:root[data-theme="dark"] body,
+:root[data-theme="dark"] .site-footer {
+    color: #f5f5f7;
+}
+
+:root[data-theme="dark"] .lang-btn,
+:root[data-theme="dark"] .hero-name,
+:root[data-theme="dark"] .hero-bio strong {
+    color: #f5f5f7;
+}
+
+:root[data-theme="dark"] .lang-btn:hover,
+:root[data-theme="dark"] .lang-btn.active {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+:root[data-theme="dark"] .lang-divider,
+:root[data-theme="dark"] .hero-title {
+    color: #98989d;
+}
+
+:root[data-theme="dark"] .theme-toggle {
+    color: #f5f5f7;
+    border-color: rgba(255, 255, 255, 0.22);
+}
+
+:root[data-theme="dark"] .theme-toggle:hover {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+:root[data-theme="dark"] .hero-bio {
+    color: #d1d1d6;
+}
+
+:root[data-theme="dark"] .hero-icon-link {
+    color: #f5f5f7;
+    border-color: rgba(255, 255, 255, 0.2);
+}
+
+:root[data-theme="dark"] .hero-icon-link:hover {
+    color: #242426;
+    background: #f5f5f7;
+    border-color: #f5f5f7;
+}
+
+:root[data-theme="dark"] .hero-icon-cv {
+    color: #f08a5d;
+    border-color: rgba(240, 138, 93, 0.5);
+}
+
+:root[data-theme="dark"] .hero-icon-cv:hover {
+    color: #ffffff;
+    background: #e86f3c;
+    border-color: #e86f3c;
+}
+
+:root[data-theme="dark"] .hero-icon-tooltip {
+    color: #242426;
+    background: #f5f5f7;
+}
+
+:root[data-theme="dark"] .hero-quote {
+    color: #a1a1a6;
+    border-top-color: rgba(255, 255, 255, 0.14);
+}
+
+/* Onglets et carrousel */
+:root[data-theme="dark"] .work-tab {
+    color: #a1a1a6;
+}
+
+:root[data-theme="dark"] .work-tab:hover {
+    color: #f5f5f7;
+    background: rgba(255, 255, 255, 0.08);
+}
+
+:root[data-theme="dark"] .work-tab.active,
+:root[data-theme="dark"] .work-tab[aria-selected="true"] {
+    color: #f5f5f7;
+    background: #3a3a3c;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+:root[data-theme="dark"] .projects-carousel-header h2,
+:root[data-theme="dark"] .writings-heading {
+    color: #98989d;
+}
+
+:root[data-theme="dark"] .projects-carousel-button {
+    color: #a1a1a6;
+}
+
+:root[data-theme="dark"] .projects-carousel-button:hover:not(:disabled) {
+    color: #f5f5f7;
+    background: #3a3a3c;
+}
+
+:root[data-theme="dark"] .projects-carousel-card,
+:root[data-theme="dark"] .projects-carousel-card .project-cover {
+    background: #323234;
+}
+
+:root[data-theme="dark"] .projects-carousel-card:hover {
+    background: #3a3a3c;
+}
+
+:root[data-theme="dark"] .projects-carousel-card h3 {
+    color: #a1a1a6;
+}
+
+:root[data-theme="dark"] .projects-carousel-card:hover h3 {
+    color: #f5f5f7;
+}
+
+/* Writings et réalisations secondaires */
+:root[data-theme="dark"] .writing-thumbnail {
+    border-color: #3a3a3c;
+}
+
+:root[data-theme="dark"] .writing-item-empty .writing-thumbnail {
+    background: #3a3a3c;
+}
+
+:root[data-theme="dark"] .writing-item-title {
+    color: #e5e5ea;
+    background-image: radial-gradient(circle, #6e6e73 0.6px, transparent 0.7px);
+}
+
+:root[data-theme="dark"] .writing-date,
+:root[data-theme="dark"] .writing-item-subtitle,
+:root[data-theme="dark"] .writing-item-org {
+    color: #a1a1a6;
+}
+
+:root[data-theme="dark"] .writing-item-link:hover .writing-item-title {
+    color: #ffffff;
+}
+
+:root[data-theme="dark"] .site-footer {
+    border-top-color: rgba(255, 255, 255, 0.12);
+}
+
+@media (max-width: 640px) {
+    :root[data-theme="dark"] .writing-item-title {
+        background-image: none;
+    }
+}
+
+@media (max-width: 480px) {
+    .header-right {
+        gap: 0.75rem;
+    }
+
+    .theme-toggle {
+        width: 36px;
+        height: 36px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    body,
+    header,
+    .theme-toggle {
+        transition: none;
+    }
+
+    .theme-toggle:hover {
+        transform: none;
+    }
+}

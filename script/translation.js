@@ -6,6 +6,10 @@ const translations = {
         "nav.other": "Autres",
         "nav.contact": "Contact",
 
+        // Thème
+        "theme.dark": "Activer le thème gris foncé",
+        "theme.light": "Activer le thème blanc",
+
         // Hero
         "hero.location": "<i class=\"fas fa-map-marker-alt\"></i> France",
         "hero.title": "Ingénieur ML & IA",
@@ -104,6 +108,10 @@ const translations = {
         "nav.work": "Projects",
         "nav.other": "Other",
         "nav.contact": "Contact",
+
+        // Theme
+        "theme.dark": "Activate dark gray theme",
+        "theme.light": "Activate white theme",
 
         // Hero
         "hero.location": "<i class=\"fas fa-map-marker-alt\"></i> France",
@@ -218,14 +226,9 @@ function updateContent(lang) {
         }
     });
 
-    // Update dynamically created burger menu links
-    setTimeout(() => {
-        const links = document.querySelectorAll('.nav-links a');
-        const map = ["nav.home", "nav.work", "nav.contact"];
-        links.forEach((a, i) => {
-            if(map[i]) a.innerHTML = translations[lang][map[i]];
-        });
-    }, 50);
+    if (typeof updateThemeToggle === 'function') {
+        updateThemeToggle();
+    }
 }
 
 document.addEventListener('DOMContentLoaded', () => {

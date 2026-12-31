@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" data-theme="light">
 
 <head>
     <meta charset="UTF-8">
@@ -30,12 +30,17 @@
         content="Portfolio IA & Data Science : projets en Deep Learning, NLP, Computer Vision.">
     <meta name="twitter:image" content="assets/favicon.png">
 
+    <script>
+        document.documentElement.dataset.theme = localStorage.getItem('preferredTheme') === 'dark' ? 'dark' : 'light';
+    </script>
+
     <link rel="stylesheet" href="style/style.css">
     <link rel="stylesheet" href="style/about me.css">
     <link rel="stylesheet" href="style/footer-constellation.css">
     <link rel="stylesheet" href="style/work.css">
     <link rel="stylesheet" href="style/work-tabs.css">
     <link rel="stylesheet" href="style/projects-carousel.css">
+    <link rel="stylesheet" href="style/theme.css">
 
     <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
     <link rel="icon" href="assets/favicon.png" type="image/png">
@@ -67,11 +72,18 @@
                 <span class="lang-divider">|</span>
                 <button class="lang-btn" data-lang="en">EN</button>
             </div>
-            <div class="menu-burger">
-                <span></span>
-                <span></span>
-                <span></span>
-            </div>
+            <button type="button" class="theme-toggle" id="theme-toggle" aria-pressed="false"
+                aria-label="Activer le thème gris foncé" title="Activer le thème gris foncé">
+                <svg class="theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z"/>
+                </svg>
+                <svg class="theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                    <circle cx="12" cy="12" r="4"/>
+                    <path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.66 6.34l1.41-1.41"/>
+                </svg>
+            </button>
         </div>
     </header>
 

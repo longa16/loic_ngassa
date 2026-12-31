@@ -98,9 +98,19 @@ document.addEventListener('DOMContentLoaded', () => {
         };
     }
 
+    function getThemeColors() {
+        const isDark = document.documentElement.dataset.theme === 'dark';
+        return {
+            edge: isDark ? 'rgba(245, 245, 247, 0.16)' : 'rgba(29, 29, 31, 0.11)',
+            anchor: isDark ? '#a1a1a6' : '#8e8e93',
+            node: isDark ? '#48484a' : '#c7c7cc'
+        };
+    }
+
     function draw(time) {
         if (!width || !height) return;
 
+        const colors = getThemeColors();
         const positions = nodes.map(node => position(node, time));
         const activeNodes = new Set();
         if (activeLink >= 0) {
@@ -120,7 +130,7 @@ document.addEventListener('DOMContentLoaded', () => {
             context.beginPath();
             context.moveTo(start.x, start.y);
             context.lineTo(end.x, end.y);
-            context.strokeStyle = isActive ? 'rgba(232, 111, 60, 0.68)' : 'rgba(29, 29, 31, 0.11)';
+            context.strokeStyle = isActive ? 'rgba(232, 111, 60, 0.68)' : colors.edge;
             context.lineWidth = isActive ? 1.5 : 0.75;
             context.stroke();
         });
@@ -156,7 +166,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 ? '#e86f3c'
                 : isConnected
                     ? 'rgba(232, 111, 60, 0.72)'
-                    : node.linkIndex >= 0 ? '#8e8e93' : '#c7c7cc';
+                    : node.linkIndex >= 0 ? colors.anchor : colors.node;
             context.fill();
             context.restore();
         });
@@ -227,6 +237,8 @@ document.addEventListener('DOMContentLoaded', () => {
         if (document.hidden) stop();
         else start();
     });
+
+    window.addEventListener('themechange', () => draw(elapsed));
 
     const handleMotionPreference = () => {
         stop();
